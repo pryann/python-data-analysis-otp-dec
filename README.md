@@ -66,3 +66,10 @@ Aktivált környezetben:
 ```powershell
 pip install openpyxl
 ```
+
+pip freeze > requirements.txt
+
+pip install -r requirements.txt
+
+Soha nem verziózzuk
+.gitignore: venv
