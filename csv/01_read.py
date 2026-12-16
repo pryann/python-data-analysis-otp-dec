@@ -1,4 +1,5 @@
 import csv
+from os import path
 
 
 def read_csv(file_path):
@@ -8,4 +9,5 @@ def read_csv(file_path):
 
 
 if __name__ == "__main__":
-    read_csv("")
+    file_path = path.join("files", "employees-with-header.csv")
+    read_csv(file_path)
