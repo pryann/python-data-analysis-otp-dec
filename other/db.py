@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 import psycopg
+from psycopg.rows import dict_row
 
 
 def connect(host, port, user, password, dbname):
@@ -18,8 +19,10 @@ def connect(host, port, user, password, dbname):
         print(f"DB connection error: {err}")
 
 
-def run_query():
-    pass
+def run_query(conn, query):
+    with conn.cursor(row_factory=dict_row) as cursor:
+        cursor.execute(query)
+        return cursor.findall()
 
 
 if __name__ == "__main__":
@@ -34,4 +37,6 @@ if __name__ == "__main__":
     conn = connect(**db_config)
 
     if conn:
-        print("yeah")
+        with conn:
+            result = run_query(conn, "SELECT * FROM employees")
+            print(result)
