@@ -8,6 +8,7 @@
 | Ruff                 | Linter és formázó             |
 | Code Runner          | Kód futtatása egy kattintással |
 | Material Icon Theme  | Fájlikonok                    |
+| DotENV               | .env fileok színezése         |
 
 ## 2. VS Code beállítások
 
