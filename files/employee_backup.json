@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1001,
+        "first_name": "Jayne",
+        "last_name": "Burchmore",
+        "email": "jburchmore0@unicef.org",
+        "gender": "Female",
+        "yearly_salary": 78395,
+        "years_of_experience": 23
+    },
+    {
+        "id": 1002,
+        "first_name": "Anna",
+        "last_name": "De Paoli",
+        "email": "adepaoli1@t.co",
+        "gender": "Female",
+        "yearly_salary": 102972,
+        "years_of_experience": 28
+    }
+]
