@@ -4,16 +4,12 @@ from dotenv import load_dotenv
 import psycopg
 from psycopg.rows import dict_row
 
+from config import DB_CONFIG
 
-def connect(host, port, user, password, dbname):
+
+def connect(config):
     try:
-        conn = psycopg.connect(
-            host=host,
-            dbname=dbname,
-            user=user,
-            password=password,
-            port=port,
-        )
+        conn = psycopg.connect(**config)
         return conn
     except psycopg.OperationalError as err:
         print(f"DB connection error: {err}")
@@ -26,15 +22,7 @@ def run_query(conn, query):
 
 
 if __name__ == "__main__":
-    load_dotenv()
-    db_config = {
-        "host": os.getenv("DB_HOST", "localhost"),
-        "port": int(os.getenv("DB_PORT", "5432")),
-        "dbname": os.environ["DB_NAME"],
-        "user": os.environ["DB_USER"],
-        "password": os.environ["DB_PASSWORD"],
-    }
-    conn = connect(**db_config)
+    conn = connect(DB_CONFIG)
 
     if conn:
         with conn:
