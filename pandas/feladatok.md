@@ -28,7 +28,7 @@ Utána nézd meg a tábla méretét (`shape`), az oszlopok típusát (`dtypes`) 
 Olvasd be a `../files/webshop.xlsx` fájl `orders` munkalapját, és számold meg `len`-nel:
 
 1. Hány `processing` állapotú tétel van, amelyből 3 darabot rendeltek?
-2. Hány tétel `shipped` **vagy** `completed` állapotú, és ezen belül kisebb az összege 10-nél? Használd az `isin`-t.
+2. Hány tétel `shipped` **vagy** `completed` állapotú, és ezen belül kisebb az ára (item_price) 100-nál? Használd az `isin`-t.
 3. Hány tétel összege nagyobb 2000-nél, **vagy** hány tételből rendeltek 3 darabot?
 4. Hány lemondott (`cancelled`) tétel összege volt 2000 felett?
 
