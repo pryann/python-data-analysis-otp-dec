@@ -4,6 +4,8 @@ import mimetypes
 from os import path
 import smtplib
 
+from config import SMTP_CONFIG
+
 
 # you can extend it to: check allowed  mime, max file size etc....
 # def add_attachments(msg, attachments):
@@ -61,3 +63,14 @@ def send_mail(config, to, subject, message, attachment=None):
             server.starttls()
         server.login(config["user"], config["password"])
         server.send_message(msg)
+
+
+if __name__ == "__main__":
+    send_mail(
+        SMTP_CONFIG,
+        "mail@mail.com",
+        "Test",
+        "Test message",
+        [path.join("files", "employees.json")],
+    )
+    print("Mail sent")
