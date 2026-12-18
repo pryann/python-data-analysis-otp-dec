@@ -49,3 +49,47 @@ Az `orders` munkalapból válogasd ki a **2024 decemberi** tételeket. Hagyd ki 
 **Ellenőrzés:** 1972 decemberi tétel van, a kizárás után 1231 marad. Ebből `processing` 454, `shipped` 411, `completed` 366. A legkorábbi dátum 2024-12-01, a legkésőbbi 2024-12-31.
 
 **Tipp:** a hónap végét a következő hónap első napjával zárd le: `>= "2024-12-01"` és `< "2025-01-01"`. Ha `<= "2024-12-31"`-et írsz, a 31-i rendelések kimaradnak (1897 tétel jön ki 1972 helyett). Ennek oka, hogy a 31-i rendelések időpontja nagyobb, mint `2024-12-31 00:00:00`.
+
+
+
+## 4. Nettó összeg
+
+**Leckék:** `03_computed_and_sorting.ipynb`
+
+Adj az `orders` táblához egy `net_total` oszlopot: az `item_total` értékét oszd el 1.27-tel, és kerekítsd két tizedesre. Írd ki a 3 legnagyobb nettó összegű tétel `order_id`, `item_total` és `net_total` oszlopát.
+
+**Ellenőrzés:**
+
+```
+order_id   item_total  net_total
+O00010104     7014.39    5523.14
+O00005889     7014.39    5523.14
+O00005963     7013.55    5522.48
+```
+
+Az első két tétel összege megegyezik, ezért ők ketten fordított sorrendben is kijöhetnek.
+
+## 5. Rendezés hónap és összeg szerint
+
+**Leckék:** `03_computed_and_sorting.ipynb`
+
+Adj az `orders` táblához egy `month` oszlopot `"ÉÉÉÉ-HH"` formában. Ehhez használd a `dt.strftime("%Y-%m")` metódust. Utána rendezd a táblát hónap szerint csökkenő, azon belül összeg szerint is csökkenő sorrendbe, és írd ki az első sort.
+
+**Ellenőrzés:** az első sor az `O00004586` tétel: 2025-11, 5317.08.
+
+## 6. Termékadatok a rendelésekhez
+
+**Leckék:** `04_merge.ipynb`
+
+Kapcsold össze az `orders` és a `products` munkalapot a `product_id` alapján, `left` illesztéssel. Írd ki az 5 legnagyobb összegű tétel `order_id`, `product_name`, `category`, `brand` és `item_total` oszlopát.
+
+**Ellenőrzés:**
+
+```
+order_id   product_name   category     brand   item_total
+O00010104  Astra Pull     Electronics  Astra      7014.39
+O00005889  Astra Pull     Electronics  Astra      7014.39
+O00005963  Orion Group    Electronics  Orion      7013.55
+O00006360  Zenith Phone   Electronics  Zenith     6509.94
+O00001566  Willow Result  Electronics  Willow     6106.26
+```
